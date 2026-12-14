@@ -1,17 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: 
+  name: frontend-td-app
 spec:
-  replicas: 
+  replicas: 1
   selector:
     matchLabels:
-      app: 
+      app: nginx
   template:
     metadata:
       labels:
-        app: 
+        app: nginx
     spec:
       containers:
-      - name: 
-        image: 
+        - name: nginx
+          image: docker.io/library/nginx:1.31-alpine
+          ports:
+            - containerPort: 80
